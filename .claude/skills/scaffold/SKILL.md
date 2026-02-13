@@ -9,10 +9,17 @@ user_invocable: true
 
 Generate an Astro project scaffold based on the user's requirements gathered during the hearing phase.
 
+## Project Root
+
+The **project root** is the repository root where `CLAUDE.md` exists — i.e. the current working directory when the user launched Claude Code. All paths in this skill are relative to this root.
+
+- `progress.md` → `<project-root>/progress.md` (created by `/setup`, updated by this skill)
+- Generated files (`src/`, `public/`, `package.json`, etc.) are placed directly in the project root
+
 ## Prerequisites
 
 Before running this skill, ensure:
-- `/setup` skill has been completed (hearing results recorded in `progress.md`)
+- `/setup` skill has been completed (hearing results recorded in `<project-root>/progress.md`)
 
 This skill does **not** depend on Stitch design data. It creates a minimal Astro project structure that is design-agnostic. Design-specific files (Content Collections schema, design tokens, components) are created by subsequent skills.
 
@@ -42,18 +49,39 @@ This skill does **not** depend on Stitch design data. It creates a minimal Astro
 
 ## Execution Steps
 
-### 1. Create Astro Project
+### 1. Create Astro Project in a Temporary Directory
+
+Always generate into a temporary directory, then move files to the project root.
+This avoids creating an unwanted subdirectory and keeps all skills working from the same root.
 
 ```bash
-npm create astro@latest <project-name> -- --template minimal --no-install --no-git
-```
+# Create in a temp directory
+npm create astro@latest /tmp/astro-scaffold -- --template minimal --no-install --no-git
 
-### 2. Install Dependencies
+# Move all generated files to the project root (current working directory)
+# Use rsync or cp to merge without overwriting existing files like CLAUDE.md, .claude/, etc.
+cp -rn /tmp/astro-scaffold/. ./
 
-```bash
-cd <project-name>
+# Clean up temp directory
+rm -rf /tmp/astro-scaffold
+
+# Install dependencies at project root
 npm install
 ```
+
+> **Important:** Use `cp -rn` (no-clobber) to avoid overwriting existing project files (CLAUDE.md, .claude/, progress.md, etc.).
+
+### 2. Configure Astro Server
+
+Check `progress.md` for the dev environment setting. If the user is running in **WSL, DevContainer, or GitHub Codespaces**, add `host: true` to `astro.config.mjs`:
+
+```js
+export default defineConfig({
+  server: { host: true }
+});
+```
+
+This ensures the dev server binds to all network interfaces, allowing port forwarding to work correctly.
 
 ### 3. Configure TypeScript
 
@@ -95,9 +123,11 @@ Create minimal entry point using `BaseLayout`
 
 Do **not** create `src/content/` at this stage. Content Collections schema depends on design analysis and will be created by the content-page skill.
 
-### 6. Create progress.md
+### 6. Update progress.md
 
-Initialize `progress.md` from the progress skill template and mark Step 1 as complete.
+Read the existing `<project-root>/progress.md` (created by the `/setup` skill) and mark Step 2 as complete.
+Do **not** create a new `progress.md` — it already exists at the project root.
+If `progress.md` is missing, create it from the progress skill template with Steps 1 and 2 marked complete.
 
 ### 7. Verify
 

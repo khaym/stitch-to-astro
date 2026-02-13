@@ -1,25 +1,24 @@
 ---
-name: designer
-description: Apply DADS (Digital Agency Design System) guidelines for consistent, accessible UI design
+name: design-guideline
+description: DADS (Digital Agency Design System) design rules for consistent, accessible UI. Loaded by the developer subagent via skills field.
 user_invocable: false
 ---
 
-# Designer Skill
+# Design Guideline
 
-Apply the Digital Agency Design System (DADS) Foundations to ensure consistent, accessible UI design.
-DADS principles (token structure, scales, layout system, etc.) serve as the design foundation.
-Rules defined in this skill (contrast ratios, minimum font sizes, etc.) must be followed; deviations require user confirmation.
+Design rules based on the Digital Agency Design System (DADS) Foundations.
+Rules defined here (contrast ratios, minimum font sizes, etc.) must be followed; deviations require user confirmation.
 
 Reference: https://design.digital.go.jp/dads/foundations/
 
 ### Design Decision Priority
 
-1. **This skill's rules** — Font size minimums, contrast ratios, spacing system, etc. take highest priority
+1. **This guideline's rules** — Font size minimums, contrast ratios, spacing system, etc. take highest priority
 2. **`src/styles/global.css`** — Source of Truth for design token values (colors, sizes, spacing)
 3. **Stitch mocks / design comps** — Reference for layout composition and visual direction
 
-Never copy raw values (font sizes, colors, spacing) from Stitch mocks directly. Always cross-reference with this skill's rules and global.css tokens.
-If design intent suggests deviating from this skill's rules, confirm with the user before implementing.
+Never copy raw values (font sizes, colors, spacing) from Stitch mocks directly. Always cross-reference with this guideline's rules and global.css tokens.
+If design intent suggests deviating from this guideline's rules, confirm with the user before implementing.
 
 ---
 
@@ -306,14 +305,3 @@ Naming: `[Style]-[Size][Weight]-[LineHeight]` (e.g., `Std-17N-170`)
 ### Note
 
 Drop shadows cannot ensure contrast ratios. Use borders or background color differences when boundary clarity is needed.
-
----
-
-## CSS Implementation Guidelines
-
-Use **Astro scoped CSS + CSS Custom Properties** (no Tailwind or similar utility frameworks).
-
-- Define design tokens as CSS Custom Properties (`--color-*`, `--spacing-*`, `--radius-*`, etc.) in `global.css`
-- Write component styles using scoped CSS, referencing tokens
-- Use 768px breakpoint with `@media` queries for responsive design
-- Balance aesthetics and readability; use text-shadow or overlays for text on photo backgrounds

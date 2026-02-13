@@ -87,7 +87,15 @@ Before proceeding, confirm:
 
 Ask the user the following questions. Record all answers in `progress.md` under `## Notes`.
 
-### 2-1. Project Overview
+### 2-1. Execution Environment
+
+| Question | Purpose | Example Answers |
+|----------|---------|-----------------|
+| What is your development environment? | Affects server config and port forwarding | Local (macOS/Windows/Linux), WSL, DevContainer, GitHub Codespaces |
+
+> **Note:** If the user is running in **WSL, DevContainer, or GitHub Codespaces**, the scaffold skill must set `server: { host: true }` in `astro.config.mjs` so that the dev server binds to all interfaces and port forwarding works correctly.
+
+### 2-2. Project Overview
 
 | Question | Purpose | Example Answers |
 |----------|---------|-----------------|
@@ -95,7 +103,7 @@ Ask the user the following questions. Record all answers in `progress.md` under 
 | What is the primary language? | Sets `<html lang>` and content direction | `ja`, `en`, `ja` + `en` (multilingual) |
 | Who is the target audience? | Influences design/tone decisions | General public, business clients, community |
 
-### 2-2. Stitch Design
+### 2-3. Stitch Design
 
 | Question | Purpose | Example Answers |
 |----------|---------|-----------------|
@@ -119,7 +127,7 @@ Stitch generates many screen variants (different layouts, color schemes, etc.) f
 
 > **Tip:** If the user has difficulty identifying screens by name alone, fetch the screenshot for each candidate and show it to the user for confirmation.
 
-### 2-3. Content
+### 2-4. Content
 
 | Question | Purpose | Example Answers |
 |----------|---------|-----------------|
@@ -127,7 +135,7 @@ Stitch generates many screen variants (different layouts, color schemes, etc.) f
 | Do you have images ready? | Affects asset pipeline setup | Yes (local files), no (will add later), use placeholders |
 | How many pages approximately? | Estimates project scope | 1 landing page, 5-10 content pages, etc. |
 
-### 2-4. Deployment (Optional)
+### 2-5. Deployment (Optional)
 
 | Question | Purpose | Example Answers |
 |----------|---------|-----------------|
@@ -146,6 +154,7 @@ Record all hearing results in `progress.md` in the following format:
 ### Environment
 - [YYYY-MM-DD] Stitch MCP: configured (user-level)
 - [YYYY-MM-DD] Cloudflare: configured / not needed
+- [YYYY-MM-DD] Dev environment: <answer> (if WSL/DevContainer/Codespaces → needs `host: true`)
 
 ### Project
 - [YYYY-MM-DD] Site type: <answer>

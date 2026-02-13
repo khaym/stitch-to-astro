@@ -1,19 +1,31 @@
 ---
 name: content-page
 description: Create pages using Astro Content Collections with dynamic routing from Stitch designs
-context: fork
 user_invocable: true
 ---
 
 # Content Page Skill
 
-Create content-driven pages using Astro Content Collections (Content Layer API) with dynamic routing. Covers new collection creation and adding entries to existing collections.
+Procedure for creating content-driven pages using Astro Content Collections (Content Layer API) with dynamic routing. This skill is a procedure guide — the main session reads it and delegates implementation to **developer subagent(s)**.
 
 ## Prerequisites
 
-- `src/content/config.ts` exists (created by `/scaffold` skill, or will be created in Step 1)
+- `src/styles/global.css` exists with design tokens (created by `/stitch-to-css`)
 - `docs/stitch/reference.md` exists (field information from Stitch screens)
-- `designer` skill is available for design rule compliance
+
+## Delegation Pattern
+
+The main session orchestrates implementation by spawning developer subagents:
+
+```
+Main session:
+  1. Read this procedure and progress.md
+  2. Plan component breakdown
+  3. Spawn developer subagent(s) for implementation
+     - Independent components can be built in parallel
+     - developer subagent has design-guideline + develop-guideline preloaded
+  4. Review results and verify build
+```
 
 ## Input → Output
 
@@ -24,7 +36,7 @@ docs/stitch/reference.md  ──┐
 progress.md notes  ──────────┼──→  src/content/config.ts (schema)
   (Section structure,        │     src/content/<collection>/<slug>/index.mdx (data)
    design decisions)         │     src/pages/<collection>/[...slug].astro (routing)
-designer skill  ─────────────┘     src/components/*.astro (section components)
+                             │     src/components/*.astro (section components)
 ```
 
 ## Steps
@@ -138,14 +150,11 @@ Create each section (hero, moments, etc.) as an independent component in `src/co
 #### Implementation Flow
 
 1. Check Stitch mock for the section's layout and element placement
-2. **Cross-reference with designer skill rules** (font size minimums, token mapping, etc.)
-3. Add required fields to the schema (return to Step 1)
-4. Implement the component
-5. Integrate into the page
+2. Delegate to developer subagent with specific instructions
+3. developer subagent follows design-guideline and develop-guideline automatically
+4. Integrate into the page
 
 #### Image Display: `<Picture>` vs `<img>`
-
-Astro's `<Picture>` component (`astro:assets`) generates WebP/AVIF and responsive `srcset` at build time.
 
 | Method | When to use | Example |
 |---|---|---|
@@ -154,47 +163,11 @@ Astro's `<Picture>` component (`astro:assets`) generates WebP/AVIF and responsiv
 
 `<Picture>` renders at build time, so it cannot be used when `src` is swapped by client JS.
 
-```astro
----
-// <Picture> usage (static display)
-import { Picture } from "astro:assets";
-import type { ImageMetadata } from "astro";
-interface Props { image: ImageMetadata; }
-const { image } = Astro.props;
----
-<Picture src={image} alt="description" widths={[600, 900, 1200]} formats={["webp"]} />
-```
-
-```astro
----
-// <img> usage (dynamic JS switching)
-import type { ImageMetadata } from "astro";
-interface Props { images: ImageMetadata[]; }
-const { images } = Astro.props;
-const urls = images.map((img) => img.src);
----
-<div data-images={JSON.stringify(urls)}>
-  <img src={urls[0]} alt="" />
-</div>
-```
-
 #### Client-Side JavaScript
 
 `<script>` tags in Astro components run as client JS. Interactive features can be built without frameworks (React, etc.).
 
 **Data passing pattern:** Use `data-*` attributes to pass frontmatter data to client JS. `<script>` cannot directly reference frontmatter variables.
-
-```astro
----
-const items = ["a", "b", "c"];
----
-<div id="my-component" data-items={JSON.stringify(items)}>...</div>
-
-<script>
-  const el = document.getElementById("my-component")!;
-  const items = JSON.parse(el.dataset.items!);
-</script>
-```
 
 #### Accessibility: Modal / Overlay
 
@@ -210,35 +183,6 @@ Checklist for modal dialog implementation:
 | Focus restore | `focus()` trigger element on close |
 | Backdrop close | Close when click target is not an interactive element |
 | z-index | Higher than existing fixed elements (e.g., header 50 → modal 60) |
-
-#### Touch Interaction (Swipe)
-
-Mobile swipe navigation pattern:
-
-```js
-let touchStartX = 0;
-let touchStartY = 0;
-
-element.addEventListener("touchstart", (e) => {
-  touchStartX = e.changedTouches[0].clientX;
-  touchStartY = e.changedTouches[0].clientY;
-});
-
-element.addEventListener("touchend", (e) => {
-  const dx = e.changedTouches[0].clientX - touchStartX;
-  const dy = e.changedTouches[0].clientY - touchStartY;
-  const threshold = 50;
-  if (Math.abs(dx) > threshold && Math.abs(dx) > Math.abs(dy)) {
-    if (dx > 0) { /* right swipe: previous */ }
-    else { /* left swipe: next */ }
-  }
-});
-```
-
-#### Important
-
-- Never use Stitch mock values (px, color codes) directly. Always cross-reference with global.css tokens and designer skill rules
-- Confirm with user if deviating from rules
 
 ---
 
@@ -276,8 +220,5 @@ npm run dev
 - [ ] Images are inside `src/content/` and resized to ≤2560px
 - [ ] `[...slug].astro` returns all entries from `getStaticPaths`
 - [ ] Optional field sections use conditional rendering
-- [ ] Image component Props use `ImageMetadata` type
-- [ ] Static images use `<Picture>`, JS-dynamic images use `<img>`
-- [ ] Modal/overlay (if any): keyboard, focus trap, scroll lock implemented
 - [ ] `npm run build` succeeds
 - [ ] Visual confirmation in browser for all sections (including mobile width)
