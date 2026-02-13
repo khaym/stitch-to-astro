@@ -38,7 +38,7 @@ This skill does **not** depend on Stitch design data. It creates a minimal Astro
 │   ├── pages/
 │   │   └── index.astro       # Entry point
 │   └── styles/
-│       └── global.css        # CSS reset only (tokens added by stitch-to-css)
+│       └── global.css        # CSS reset only (tokens added by css-procedure)
 ├── docs/
 │   └── stitch/               # Stitch cache directory (populated by stitch-cache skill)
 ├── progress.md               # Workflow progress tracker
@@ -110,7 +110,7 @@ Create with **CSS reset only**:
 - Media element defaults (`img`, `svg`, etc.)
 - Form element font inheritance
 
-Do **not** add design token placeholders. The `/stitch-to-css` skill will generate the `:root` custom properties from actual Stitch design data.
+Do **not** add design token placeholders. The `/css-procedure` skill will generate the `:root` custom properties from actual Stitch design data.
 
 #### `src/layouts/BaseLayout.astro`
 Create common HTML shell:
@@ -121,7 +121,7 @@ Create common HTML shell:
 #### `src/pages/index.astro`
 Create minimal entry point using `BaseLayout`
 
-Do **not** create `src/content/` at this stage. Content Collections schema depends on design analysis and will be created by the content-page skill.
+Do **not** create `src/content/` at this stage. Content Collections schema depends on design analysis and will be created by the page-procedure skill.
 
 ### 6. Update progress.md
 

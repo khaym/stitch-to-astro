@@ -48,8 +48,9 @@ const { title } = Astro.props;
 
 ## CSS Rules
 
-- Use CSS Custom Properties from `global.css` for all design tokens
-- **Never hardcode `font-size`, `font-weight`, `color`, `spacing`, or `border-radius` values.** Always use the corresponding `var(--*)` token from `global.css`. If no suitable token exists, add one to `global.css` first
+- Use CSS Custom Properties from `global.css` for design tokens
+- **Prefer `var(--*)` tokens** for font-size, font-weight, color, spacing, and border-radius to maintain site-wide consistency. If no suitable token exists, add one to `global.css` first
+- Component-specific one-off values (e.g., a unique `max-width` or `letter-spacing` for a single component) may be inlined in scoped styles when tokenizing would not benefit reuse
 - Write scoped styles in each component (Astro auto-scopes `<style>` tags)
 - Use `is:global` only when absolutely necessary (e.g., content collection rendered HTML)
 - Responsive: mobile-first with `@media (min-width: 768px)` for desktop

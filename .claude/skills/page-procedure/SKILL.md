@@ -1,33 +1,19 @@
 ---
-name: content-page
-description: Create pages using Astro Content Collections with dynamic routing from Stitch designs
-user_invocable: true
+name: page-procedure
+description: Procedure for creating pages using Astro Content Collections with dynamic routing from Stitch designs
+user_invocable: false
 ---
 
-# Content Page Skill
+# Content Page Procedure
 
-Procedure for creating content-driven pages using Astro Content Collections (Content Layer API) with dynamic routing. This skill is a procedure guide — the main session reads it and delegates implementation to **developer subagent(s)**.
+Step-by-step procedure for creating content-driven pages using Astro Content Collections (Content Layer API) with dynamic routing.
 
 ## Prerequisites
 
-- `src/styles/global.css` exists with design tokens (created by `/stitch-to-css`)
+- `src/styles/global.css` exists with design tokens (created by css-procedure)
 - `docs/stitch/reference.md` exists (field information from Stitch screens)
 
-## Delegation Pattern
-
-The main session orchestrates implementation by spawning developer subagents:
-
-```
-Main session:
-  1. Read this procedure and progress.md
-  2. Plan component breakdown
-  3. Spawn developer subagent(s) for implementation
-     - Independent components can be built in parallel
-     - developer subagent has design-guideline + develop-guideline preloaded
-  4. Review results and verify build
-```
-
-## Input → Output
+## Input / Output
 
 ```
 [Input]                                   [Output]
@@ -69,7 +55,15 @@ export const collections = { myCollection };
 - **Start minimal, extend incrementally.** Define only fields needed for current page rendering; add more when implementing components
 - Use `image()` helper for image fields to enable build-time path validation and optimization
 - Use `.optional()` for fields not required in every entry
-- Define section-level data (moments, gallery, etc.) as optional arrays to control section visibility per page
+- Use optional arrays for section-level data to control section visibility per page:
+  ```ts
+  // Schema
+  moments: z.array(z.object({ title: z.string(), ... })).optional()
+  ```
+  ```astro
+  <!-- Page template: conditional rendering -->
+  {data.moments && <MomentsSection moments={data.moments} />}
+  ```
 
 #### 1-3. YAML Frontmatter Pitfalls
 
@@ -107,7 +101,6 @@ Body content is retrieved via `render()` and rendered as `<Content />`.
 
 - Store images inside `src/content/` co-located with their content (not in `public/`)
 - Resize images larger than 2560px before committing
-- Astro's `<Picture>` component auto-optimizes at build time (WebP/AVIF, responsive srcset)
 - When using `image()` helper in schema, frontmatter image paths resolve to `ImageMetadata` type. Use `ImageMetadata` in component Props as well
 
 ---
@@ -146,13 +139,7 @@ const { Content } = await render(item);
 ### Step 4: Section Component Implementation
 
 Create each section (hero, moments, etc.) as an independent component in `src/components/`.
-
-#### Implementation Flow
-
-1. Check Stitch mock for the section's layout and element placement
-2. Delegate to developer subagent with specific instructions
-3. developer subagent follows design-guideline and develop-guideline automatically
-4. Integrate into the page
+Follow develop-guideline for component structure and CSS rules.
 
 #### Image Display: `<Picture>` vs `<img>`
 

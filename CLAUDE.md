@@ -6,23 +6,19 @@ A tool for generating Astro websites from Google Stitch design mocks, guided by 
 
 ```
 Main Session (orchestrator)
-├── Skills (guidelines & procedures)
-│   ├── design-guideline  ← DADS design rules
-│   ├── develop-guideline ← Coding conventions
-│   ├── setup, progress   ← Interactive (inline)
-│   ├── stitch-cache, scaffold, deploy ← Standalone tasks (fork)
-│   └── stitch-to-css, content-page    ← Procedures (inline, read by main session)
+├── Skills (user-facing)
+│   ├── setup, progress                 ← Interactive (inline)
+│   └── stitch-cache, scaffold, deploy  ← Standalone tasks (fork)
 │
 └── Subagent
     └── developer ← Implementation specialist
-        skills: [design-guideline, develop-guideline]
-        (spawned by main session for heavy implementation work)
+        skills: [design-guideline, develop-guideline, css-procedure, page-procedure]
+        (guidelines + procedures preloaded; spawned by main session)
 ```
 
 ## Skills
 
-This CLAUDE.md serves as the orchestrator (main session). It handles user interaction and delegates to skills.
-Skills cannot call other skills directly; the main session mediates all delegation.
+This CLAUDE.md serves as the orchestrator (main session). It handles user interaction and delegates implementation to the developer subagent.
 
 ### Skills Overview
 
@@ -30,22 +26,27 @@ Skills cannot call other skills directly; the main session mediates all delegati
 |-------|---------|------------|------|
 | `setup` | inline | user (`/setup`) | Initial environment setup & user hearing |
 | `progress` | inline | user (`/progress`) | Workflow progress management (8-step tracker) |
-| `design-guideline` | — | subagent | DADS design rules (loaded by developer subagent) |
-| `develop-guideline` | — | subagent | Coding conventions & CSS rules (loaded by developer subagent) |
 | `stitch-cache` | fork | user (`/stitch-cache`) | Fetch & cache Stitch MCP data locally |
 | `scaffold` | fork | user (`/scaffold`) | Generate Astro project scaffold from hearing results |
-| `stitch-to-css` | inline | user (`/stitch-to-css`) | Procedure: generate global.css design tokens |
-| `content-page` | inline | user (`/content-page`) | Procedure: create pages with Content Collections |
 | `deploy` | fork | user (`/deploy`) | Deploy to Cloudflare Pages |
+
+The following skills are preloaded by the developer subagent and not directly invoked:
+
+| Skill | Role |
+|-------|------|
+| `design-guideline` | DADS design rules |
+| `develop-guideline` | Coding conventions & CSS rules |
+| `css-procedure` | Procedure: generate global.css design tokens |
+| `page-procedure` | Procedure: create pages with Content Collections |
 
 ### Developer Subagent
 
 The `developer` subagent (`.claude/agents/developer.md`) is a custom implementation agent:
 
-- **Skills**: `design-guideline` + `develop-guideline` preloaded via `skills` field
-- **Role**: Implements components, pages, layouts, and CSS
+- **Skills**: `design-guideline`, `develop-guideline`, `css-procedure`, `page-procedure` — all preloaded via `skills` field
+- **Role**: Implements components, pages, layouts, and CSS. Knows both the rules (guidelines) and the steps (procedures)
 - **Parallel**: Multiple instances can run simultaneously for independent components
-- **Rules**: Enforces design tokens, DADS compliance, no hardcoded values
+- **Context**: Reads `progress.md`, `docs/stitch/reference.md`, `src/styles/global.css` for project context
 
 ### Delegation Rules
 
@@ -53,7 +54,20 @@ The `developer` subagent (`.claude/agents/developer.md`) is a custom implementat
 - **User asks about progress** → `/progress` skill
 - **User wants to generate project skeleton** → `/scaffold` skill
 - **User wants to fetch Stitch data** → `/stitch-cache` skill
-- **User wants to generate design tokens** → Main session reads `/stitch-to-css` procedure, delegates to developer subagent
-- **User wants to create pages** → Main session reads `/content-page` procedure, delegates to developer subagent(s)
+- **User wants to generate design tokens** → Spawn developer subagent (css-procedure procedure is preloaded)
+- **User wants to create pages** → Plan component breakdown, then spawn developer subagent(s) (page-procedure procedure is preloaded)
 - **User wants to deploy** → `/deploy` skill
-- **Any implementation work** → Spawn developer subagent (inherits guidelines automatically)
+- **Any implementation work** → Spawn developer subagent
+
+### Delegation Prompt Template
+
+When spawning a developer subagent, include:
+
+1. **Task**: What to implement (e.g., "Generate design tokens for global.css", "Implement HeroSection component")
+2. **Context**: Key decisions or constraints from `progress.md` that affect the task
+3. **Scope**: Which files to create or modify
+
+For page implementation with multiple components, the main session should:
+1. Plan the component breakdown based on `docs/stitch/reference.md` section structure
+2. Spawn developer subagent(s) — independent components can be built in parallel
+3. Review results and verify `npm run build`
