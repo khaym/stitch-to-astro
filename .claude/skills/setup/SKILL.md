@@ -23,16 +23,19 @@ All results are recorded in `progress.md` notes for use by subsequent skills.
 
 ## Phase 1: Environment Setup
 
-### 1-1. Stitch API Key
+### 1-1. Stitch MCP Server Setup
 
-1. Go to [Stitch Settings](https://stitch.withgoogle.com/settings)
-2. Scroll to the **API Keys** section
-3. Click **"Create API Key"** to generate a new key
-4. Copy the key and save it in a secure location
+First, check if the Stitch MCP server is already configured:
 
-Reference: https://stitch.withgoogle.com/docs/mcp/setup
-
-### 1-2. Stitch MCP Server
+1. **Check existing config**: Run `claude mcp list` and look for `stitch` with scope `user`
+   - If it appears → MCP is configured. Skip to **1-2**.
+2. **Get API Key** (if not already obtained):
+   - Go to [Stitch Settings](https://stitch.withgoogle.com/settings)
+   - Scroll to the **API Keys** section
+   - Click **"Create API Key"** to generate a new key
+   - Copy the key and save it in a secure location
+   - Reference: https://stitch.withgoogle.com/docs/mcp/setup
+3. **Configure MCP Server**:
 
 Configure the Stitch MCP server at the **user level** (`-s user`) to avoid leaking the API key into the repository.
 
@@ -54,7 +57,7 @@ Confirm `stitch` appears with scope `user`.
 
 > **Safety:** The `-s user` flag stores configuration in `~/.claude.json`, not in the project directory. This is safe from accidental git commits.
 
-### 1-3. Cloudflare Credentials (Optional)
+### 1-2. Cloudflare Credentials (Optional)
 
 Only needed if the user wants to deploy to Cloudflare Pages.
 
@@ -74,7 +77,7 @@ Account ID can be found via `npx wrangler whoami` after setting the token.
 
 > **Safety:** Using `export` keeps credentials in the shell session only. They are not written to any file in the project, so there is no risk of git commits or AI context leakage. The `.claudeignore` in this repository also blocks `.env` files as an additional safeguard.
 
-### 1-4. Credential Verification Checklist
+### 1-3. Credential Verification Checklist
 
 Before proceeding, confirm:
 
@@ -87,15 +90,7 @@ Before proceeding, confirm:
 
 Ask the user the following questions. Record all answers in `progress.md` under `## Notes`.
 
-### 2-1. Execution Environment
-
-| Question | Purpose | Example Answers |
-|----------|---------|-----------------|
-| What is your development environment? | Affects server config and port forwarding | Local (macOS/Windows/Linux), WSL, DevContainer, GitHub Codespaces |
-
-> **Note:** If the user is running in **WSL, DevContainer, or GitHub Codespaces**, the scaffold skill must set `server: { host: true }` in `astro.config.mjs` so that the dev server binds to all interfaces and port forwarding works correctly.
-
-### 2-2. Project Overview
+### 2-1. Project Overview
 
 | Question | Purpose | Example Answers |
 |----------|---------|-----------------|
@@ -103,7 +98,7 @@ Ask the user the following questions. Record all answers in `progress.md` under 
 | What is the primary language? | Sets `<html lang>` and content direction | `ja`, `en`, `ja` + `en` (multilingual) |
 | Who is the target audience? | Influences design/tone decisions | General public, business clients, community |
 
-### 2-3. Stitch Design
+### 2-2. Stitch Design
 
 | Question | Purpose | Example Answers |
 |----------|---------|-----------------|
@@ -125,9 +120,9 @@ Stitch generates many screen variants (different layouts, color schemes, etc.) f
   - Detail page: <screen-id-2>
 ```
 
-> **Tip:** If the user has difficulty identifying screens by name alone, fetch the screenshot for each candidate and show it to the user for confirmation.
+> **Note:** Screen screenshots cannot be displayed directly in the CLI. Ask the user to open the Stitch project at https://stitch.withgoogle.com/ and visually compare screens with the listed Screen IDs and titles.
 
-### 2-4. Content
+### 2-3. Content
 
 | Question | Purpose | Example Answers |
 |----------|---------|-----------------|
@@ -135,7 +130,7 @@ Stitch generates many screen variants (different layouts, color schemes, etc.) f
 | Do you have images ready? | Affects asset pipeline setup | Yes (local files), no (will add later), use placeholders |
 | How many pages approximately? | Estimates project scope | 1 landing page, 5-10 content pages, etc. |
 
-### 2-5. Deployment (Optional)
+### 2-4. Deployment (Optional)
 
 | Question | Purpose | Example Answers |
 |----------|---------|-----------------|
@@ -154,7 +149,6 @@ Record all hearing results in `progress.md` in the following format:
 ### Environment
 - [YYYY-MM-DD] Stitch MCP: configured (user-level)
 - [YYYY-MM-DD] Cloudflare: configured / not needed
-- [YYYY-MM-DD] Dev environment: <answer> (if WSL/DevContainer/Codespaces → needs `host: true`)
 
 ### Project
 - [YYYY-MM-DD] Site type: <answer>

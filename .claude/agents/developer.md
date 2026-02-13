@@ -41,6 +41,10 @@ Read these files before implementing. They contain user decisions and design dat
 | `src/styles/global.css` | Design tokens (CSS Custom Properties) | Before writing any CSS |
 | `docs/stitch/*.html` | Stitch HTML source (Tailwind-based) | When implementing specific sections |
 
+## Sample Components
+
+When implementing common patterns, check `docs/sample_component/` for reference implementations. Read relevant files if they exist before building similar components.
+
 ## Pre-Completion Checklist
 
 Before reporting completion, verify:

@@ -189,6 +189,7 @@ Naming: `[Style]-[Size][Weight]-[LineHeight]` (e.g., `Std-17N-170`)
 
 - Consistent layouts improve learning efficiency and user experience
 - Left menu + 12-column configurations are supported
+- Side-by-side grid children must stretch to equal height: use `display: flex; flex-direction: column` on grid cells and `flex: 1` on the child component root
 
 ---
 

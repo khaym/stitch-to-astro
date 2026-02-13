@@ -71,3 +71,14 @@ For page implementation with multiple components, the main session should:
 1. Plan the component breakdown based on `docs/stitch/reference.md` section structure
 2. Spawn developer subagent(s) — independent components can be built in parallel
 3. Review results and verify `npm run build`
+
+### Parallel Execution Rules
+
+When spawning multiple developer subagents in parallel:
+
+1. **Prepare shared resources first**: Shared layout components (Header, Footer, BaseLayout) and Content Collection schema (`src/content.config.ts`) + sample data must be created by a single agent before parallel page agents start
+2. **Build verification**: Parallel agents should skip `npm run build`. The main session runs a single build after all agents complete
+
+### Sample Components
+
+`docs/sample_component/` contains reusable implementation patterns for common Astro components. When delegating to the developer subagent, mention relevant sample files if they exist.

@@ -1,0 +1,141 @@
+---
+/**
+ * Pagination component for Astro Content Collections.
+ *
+ * Usage with paginate():
+ *
+ * ```astro
+ * // src/pages/[...page].astro
+ * ---
+ * import type { GetStaticPaths } from "astro";
+ * import { getCollection } from "astro:content";
+ * import Pagination from "../components/Pagination.astro";
+ *
+ * export const getStaticPaths = (async ({ paginate }) => {
+ *   const items = await getCollection("myCollection");
+ *   const sorted = items.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+ *   return paginate(sorted, { pageSize: 12 });
+ * }) satisfies GetStaticPaths;
+ *
+ * const { page } = Astro.props;
+ * // page.data — items for current page
+ * // page.currentPage, page.lastPage — pagination info
+ * // page.url.prev, page.url.next — adjacent page URLs
+ * ---
+ *
+ * <Pagination
+ *   currentPage={page.currentPage}
+ *   totalPages={page.lastPage}
+ *   prevUrl={page.url.prev}
+ *   nextUrl={page.url.next}
+ *   baseUrl="/"
+ * />
+ * ```
+ *
+ * Notes:
+ * - The list page file must use `[...page].astro` (rest parameter)
+ *   so page 1 maps to `/` and page 2+ to `/2/`, `/3/`, etc.
+ * - `paginate()` is provided by Astro's `getStaticPaths` argument.
+ */
+
+interface Props {
+  currentPage: number;
+  totalPages: number;
+  prevUrl?: string;
+  nextUrl?: string;
+  baseUrl?: string;
+}
+
+const { currentPage, totalPages, prevUrl, nextUrl, baseUrl = "/" } = Astro.props;
+
+function pageUrl(page: number): string {
+  if (page === 1) return baseUrl;
+  return `${baseUrl}${page}/`;
+}
+
+const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
+---
+
+{
+  totalPages > 1 && (
+    <nav class="pagination" aria-label="Page navigation">
+      {prevUrl ? (
+        <a href={prevUrl} class="page-btn nav-btn" aria-label="Previous page">
+          &lsaquo;
+        </a>
+      ) : (
+        <span class="page-btn nav-btn disabled" aria-hidden="true">
+          &lsaquo;
+        </span>
+      )}
+
+      {pages.map((page) =>
+        page === currentPage ? (
+          <span class="page-btn active" aria-current="page">
+            {page}
+          </span>
+        ) : (
+          <a href={pageUrl(page)} class="page-btn">
+            {page}
+          </a>
+        )
+      )}
+
+      {nextUrl ? (
+        <a href={nextUrl} class="page-btn nav-btn" aria-label="Next page">
+          &rsaquo;
+        </a>
+      ) : (
+        <span class="page-btn nav-btn disabled" aria-hidden="true">
+          &rsaquo;
+        </span>
+      )}
+    </nav>
+  )
+}
+
+<style>
+  .pagination {
+    margin-top: var(--spacing-12);
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-2);
+  }
+
+  .page-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-sm);
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-sm);
+    text-decoration: none;
+    border: 1px solid var(--color-gray-200);
+    color: var(--color-text);
+    background-color: transparent;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .page-btn:visited {
+    color: var(--color-text);
+  }
+
+  .page-btn:hover {
+    border-color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  .page-btn.active {
+    background-color: var(--color-accent);
+    color: var(--color-surface);
+    border-color: var(--color-accent);
+  }
+
+  .nav-btn.disabled {
+    opacity: 0.3;
+    cursor: default;
+    pointer-events: none;
+  }
+</style>

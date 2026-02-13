@@ -73,7 +73,7 @@ npm install
 
 ### 2. Configure Astro Server
 
-Check `progress.md` for the dev environment setting. If the user is running in **WSL, DevContainer, or GitHub Codespaces**, add `host: true` to `astro.config.mjs`:
+Always set `server: { host: true }` in `astro.config.mjs`:
 
 ```js
 export default defineConfig({
@@ -81,7 +81,7 @@ export default defineConfig({
 });
 ```
 
-This ensures the dev server binds to all network interfaces, allowing port forwarding to work correctly.
+This is harmless on local environments and required for WSL, DevContainer, and GitHub Codespaces where port forwarding needs the dev server to bind to all network interfaces.
 
 ### 3. Configure TypeScript
 
