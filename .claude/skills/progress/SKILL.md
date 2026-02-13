@@ -1,0 +1,62 @@
+---
+name: progress
+description: Display and manage workflow progress for site generation from Stitch designs
+user_invocable: true
+---
+
+# Progress Skill
+
+Display and manage the standard workflow progress for generating a website from Google Stitch designs.
+
+## Progress File
+
+Progress state is persisted in `progress.md` at the project root (generated site repository).
+If the file does not exist, create it from the template below on first invocation.
+
+### Template
+
+```markdown
+# Project Progress
+
+## Steps
+
+- [ ] 1. Initial Setup & Hearing — Project scaffolding and requirements gathering
+- [ ] 2. Stitch Data Fetch — Fetch design mock data via stitch-cache skill
+- [ ] 3. Design Tokens — Generate global.css from Stitch data
+- [ ] 4. Layout & Components — Implement layouts and shared components
+- [ ] 5. Page Implementation — Build pages from Stitch screen data
+- [ ] 6. Review & Polish — User review, accessibility check, refinements
+- [ ] 7. Deploy — Deploy to Cloudflare Pages (optional)
+
+## Notes
+
+(User requirements and decisions are recorded here)
+```
+
+## Behavior
+
+1. Read `progress.md` (create from template if missing)
+2. Display current status to the user:
+   - Show all steps with completion status
+   - Highlight the current (first incomplete) step
+   - Show any recorded notes
+3. If the user requests a status change, update the checkbox accordingly
+4. Never skip steps — warn the user if they attempt to mark a later step complete while earlier steps are incomplete
+
+## Step Completion Criteria
+
+| Step | Complete when |
+|------|--------------|
+| 1. Initial Setup & Hearing | `/setup` skill completed; environment verified and hearing results recorded in Notes |
+| 2. Stitch Data Fetch | `stitch-cache` skill has run; `docs/stitch/reference.md` exists |
+| 3. Design Tokens | `src/styles/global.css` contains design tokens derived from Stitch data |
+| 4. Layout & Components | Base layout and shared components are implemented |
+| 5. Page Implementation | All pages from Stitch screens are implemented |
+| 6. Review & Polish | User has confirmed the site looks correct |
+| 7. Deploy | Site is deployed or user has opted out |
+
+## Notes Management
+
+- When the user provides requirements or makes decisions, append them under the `## Notes` section
+- Format: `- [YYYY-MM-DD] <content>`
+- Notes are a living document — the main session references them to maintain context
