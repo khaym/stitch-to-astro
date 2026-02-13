@@ -12,9 +12,9 @@ Generate an Astro project scaffold based on the user's requirements gathered dur
 ## Prerequisites
 
 Before running this skill, ensure:
-- User requirements have been gathered (site purpose, content type, desired pages)
-- Stitch Project ID is known (if using Stitch designs)
-- Results are recorded in `progress.md` notes
+- `/setup` skill has been completed (hearing results recorded in `progress.md`)
+
+This skill does **not** depend on Stitch design data. It creates a minimal Astro project structure that is design-agnostic. Design-specific files (Content Collections schema, design tokens, components) are created by subsequent skills.
 
 ## Generated Project Structure
 
@@ -26,14 +26,12 @@ Before running this skill, ensure:
 │   ├── assets/
 │   │   └── images/           # User-provided images
 │   ├── components/           # Shared Astro components
-│   ├── content/
-│   │   └── config.ts         # Content Collections schema
 │   ├── layouts/
 │   │   └── BaseLayout.astro  # Common HTML shell
 │   ├── pages/
 │   │   └── index.astro       # Entry point
 │   └── styles/
-│       └── global.css        # Design tokens (placeholder)
+│       └── global.css        # CSS reset only (tokens added by stitch-to-css)
 ├── docs/
 │   └── stitch/               # Stitch cache directory (populated by stitch-cache skill)
 ├── progress.md               # Workflow progress tracker
@@ -72,7 +70,6 @@ Set `strict` mode in `tsconfig.json`:
 Create the directories listed in the project structure above:
 - `src/assets/images/`
 - `src/components/`
-- `src/content/`
 - `src/layouts/`
 - `src/styles/`
 - `docs/stitch/`
@@ -80,10 +77,12 @@ Create the directories listed in the project structure above:
 ### 5. Create Base Files
 
 #### `src/styles/global.css`
-Create with placeholder structure for design tokens:
-- CSS reset
-- Custom property sections: `--color-*`, `--font-*`, `--spacing-*`, `--radius-*`
-- Actual values will be populated from Stitch data in a later step
+Create with **CSS reset only**:
+- Box-sizing, margin/padding reset
+- Media element defaults (`img`, `svg`, etc.)
+- Form element font inheritance
+
+Do **not** add design token placeholders. The `/stitch-to-css` skill will generate the `:root` custom properties from actual Stitch design data.
 
 #### `src/layouts/BaseLayout.astro`
 Create common HTML shell:
@@ -94,8 +93,7 @@ Create common HTML shell:
 #### `src/pages/index.astro`
 Create minimal entry point using `BaseLayout`
 
-#### `src/content/config.ts`
-Create Content Collections config with a basic schema (to be refined based on Stitch data)
+Do **not** create `src/content/` at this stage. Content Collections schema depends on design analysis and will be created by the content-page skill.
 
 ### 6. Create progress.md
 

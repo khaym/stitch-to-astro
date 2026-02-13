@@ -15,6 +15,8 @@ This skill covers two phases:
 1. **Environment Setup** — Credentials and tool configuration
 2. **Project Hearing** — Gather requirements for downstream skills
 
+> **Important:** If the Stitch MCP server is newly configured in Phase 1, a session restart is required before Phase 2 can use the MCP tools. Complete Phase 1, restart the session (`/exit` → `claude -c`), then proceed with Phase 2.
+
 All results are recorded in `progress.md` notes for use by subsequent skills.
 
 ---
@@ -38,7 +40,12 @@ Configure the Stitch MCP server at the **user level** (`-s user`) to avoid leaki
 claude mcp add stitch --transport http https://stitch.googleapis.com/mcp --header "X-Goog-Api-Key: <YOUR_STITCH_API_KEY>" -s user
 ```
 
-Verification:
+After adding the MCP server, **restart the Claude Code session** for the change to take effect:
+
+1. Type `/exit` to end the current session
+2. Run `claude -c` to resume the previous session
+
+Then verify the MCP server is loaded:
 ```bash
 claude mcp list
 ```
@@ -92,8 +99,7 @@ Ask the user the following questions. Record all answers in `progress.md` under 
 
 | Question | Purpose | Example Answers |
 |----------|---------|-----------------|
-| What is your Stitch Project ID? | Required for `/stitch-cache` | `projects/abc123` |
-| Any design preferences or constraints? | Captures intent beyond the mock | "I want it darker", "Keep it minimal" |
+| What is your Stitch Project ID? | Required for `/stitch-cache` | The numeric ID from your project URL: `https://stitch.withgoogle.com/projects/12345...` → `12345...` |
 
 #### Identifying Target Screens
 
@@ -151,8 +157,6 @@ Record all hearing results in `progress.md` in the following format:
 - [YYYY-MM-DD] Target screens:
   - <page-name>: <screen-id>
   - <page-name>: <screen-id>
-- [YYYY-MM-DD] Design preferences: <answer>
-
 ### Content
 - [YYYY-MM-DD] Content type: <answer>
 - [YYYY-MM-DD] Images: <answer>
@@ -167,5 +171,7 @@ Record all hearing results in `progress.md` in the following format:
 
 Once all hearing results are recorded:
 1. Mark progress Step 1 as complete in `progress.md`
-2. Guide the user to run `/scaffold` to generate the project skeleton
+2. Guide the user to run `/scaffold` to generate the Astro project skeleton
 3. Then run `/stitch-cache` to fetch design data
+
+> **Note:** `/scaffold` does not depend on Stitch data and should be run before `/stitch-cache`.

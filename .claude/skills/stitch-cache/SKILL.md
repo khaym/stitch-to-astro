@@ -24,14 +24,17 @@ docs/stitch/
 
 ## Execution Steps
 
-### 1. List Screens
+### 1. Identify Target Screens
+
+Read `progress.md` to get the Stitch Project ID and target screen IDs recorded during the hearing phase.
 
 ```
-mcp__stitch__list_screens(projectId: "projects/<PROJECT_ID>")
+mcp__stitch__list_screens(projectId: "<PROJECT_ID>")
 ```
 
-- The Stitch Project ID should be provided by the user or recorded in `progress.md` notes
-- If multiple screen variations exist, ask the user which to target
+- The Stitch Project ID and target screen IDs should already be recorded in `progress.md` under `### Stitch`
+- **Only download screens listed as targets in `progress.md`** — do not download other screens
+- If `progress.md` has no target screens recorded, ask the user which screens to use
 
 ### 2. Download HTML
 
@@ -68,7 +71,7 @@ Analyze downloaded HTML and create `docs/stitch/reference.md` with the following
   - **Typography**: Font families, weights, size usage per element
   - **Section Structure & Layout**: Section hierarchy, grid settings, spacing
   - **Notable CSS Patterns**: Gradients, animations, effects with concrete code
-- **Unified Policies for Astro Implementation**: Differences and decisions between Stitch output and project implementation
+- **Notes for Astro Implementation**: Differences found between screens (e.g., inconsistent headers/footers, naming discrepancies) and open questions that need user decision. Present these as observations, **not** as decisions — the user or main session will decide.
 
 #### Extraction Tips
 

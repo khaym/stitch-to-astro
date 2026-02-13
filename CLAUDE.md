@@ -12,7 +12,7 @@ Skills cannot call other skills directly; the main session mediates all delegati
 | Skill | Context | Invocation | Role |
 |-------|---------|------------|------|
 | `setup` | inline | user (`/setup`) | Initial environment setup & user hearing |
-| `progress` | inline | user (`/progress`) | Workflow progress management (7-step tracker) |
+| `progress` | inline | user (`/progress`) | Workflow progress management (8-step tracker) |
 | `designer` | inline | auto | DADS design guidelines for consistent, accessible UI |
 | `develop` | inline | auto | Astro coding conventions & procedure references |
 | `stitch-cache` | fork | user (`/stitch-cache`) | Fetch & cache Stitch MCP data locally |

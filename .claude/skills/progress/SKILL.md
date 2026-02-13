@@ -20,13 +20,14 @@ If the file does not exist, create it from the template below on first invocatio
 
 ## Steps
 
-- [ ] 1. Initial Setup & Hearing — Project scaffolding and requirements gathering
-- [ ] 2. Stitch Data Fetch — Fetch design mock data via stitch-cache skill
-- [ ] 3. Design Tokens — Generate global.css from Stitch data
-- [ ] 4. Layout & Components — Implement layouts and shared components
-- [ ] 5. Page Implementation — Build pages from Stitch screen data
-- [ ] 6. Review & Polish — User review, accessibility check, refinements
-- [ ] 7. Deploy — Deploy to Cloudflare Pages (optional)
+- [ ] 1. Initial Setup & Hearing — Environment setup and requirements gathering
+- [ ] 2. Project Scaffold — Generate minimal Astro project structure
+- [ ] 3. Stitch Data Fetch — Fetch design mock data via stitch-cache skill
+- [ ] 4. Design Tokens — Generate global.css from Stitch data
+- [ ] 5. Layout & Components — Implement layouts and shared components
+- [ ] 6. Page Implementation — Build pages from Stitch screen data
+- [ ] 7. Review & Polish — User review, accessibility check, refinements
+- [ ] 8. Deploy — Deploy to Cloudflare Pages (optional)
 
 ## Notes
 
@@ -48,12 +49,13 @@ If the file does not exist, create it from the template below on first invocatio
 | Step | Complete when |
 |------|--------------|
 | 1. Initial Setup & Hearing | `/setup` skill completed; environment verified and hearing results recorded in Notes |
-| 2. Stitch Data Fetch | `stitch-cache` skill has run; `docs/stitch/reference.md` exists |
-| 3. Design Tokens | `src/styles/global.css` contains design tokens derived from Stitch data |
-| 4. Layout & Components | Base layout and shared components are implemented |
-| 5. Page Implementation | All pages from Stitch screens are implemented |
-| 6. Review & Polish | User has confirmed the site looks correct |
-| 7. Deploy | Site is deployed or user has opted out |
+| 2. Project Scaffold | `/scaffold` skill completed; Astro project builds without errors |
+| 3. Stitch Data Fetch | `/stitch-cache` skill has run; `docs/stitch/reference.md` exists |
+| 4. Design Tokens | `src/styles/global.css` contains design tokens derived from Stitch data |
+| 5. Layout & Components | Base layout and shared components are implemented |
+| 6. Page Implementation | All pages from Stitch screens are implemented |
+| 7. Review & Polish | User has confirmed the site looks correct |
+| 8. Deploy | Site is deployed or user has opted out |
 
 ## Notes Management
 
