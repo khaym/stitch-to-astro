@@ -13,7 +13,7 @@ Coding conventions and rules for implementing Astro sites from Stitch design dat
 - Components: `PascalCase.astro` (e.g., `HeroSection.astro`)
 - Pages: `kebab-case.astro` or `[...slug].astro` for dynamic routes
 - Styles: `kebab-case.css`
-- Content: `kebab-case/index.md`
+- Content: `kebab-case/index.mdx`
 
 ## Component Structure
 

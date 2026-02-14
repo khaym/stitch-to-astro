@@ -25,7 +25,7 @@ This CLAUDE.md serves as the orchestrator (main session). It handles user intera
 | Skill | Context | Invocation | Role |
 |-------|---------|------------|------|
 | `setup` | inline | user (`/setup`) | Initial environment setup & user hearing |
-| `progress` | inline | user (`/progress`) | Workflow progress management (8-step tracker) |
+| `progress` | inline | user (`/progress`) | Workflow progress management (9-step tracker) |
 | `stitch-cache` | fork | user (`/stitch-cache`) | Fetch & cache Stitch MCP data locally |
 | `scaffold` | fork | user (`/scaffold`) | Generate Astro project scaffold from hearing results |
 | `deploy` | fork | user (`/deploy`) | Deploy to Cloudflare Pages |
@@ -54,8 +54,8 @@ The `developer` subagent (`.claude/agents/developer.md`) is a custom implementat
 - **User asks about progress** → `/progress` skill
 - **User wants to generate project skeleton** → `/scaffold` skill
 - **User wants to fetch Stitch data** → `/stitch-cache` skill
-- **User wants to generate design tokens** → Spawn developer subagent (css-procedure procedure is preloaded)
-- **User wants to create pages** → Plan component breakdown, then spawn developer subagent (page-procedure procedure is preloaded)
+- **User wants to generate design tokens** → Spawn developer subagent
+- **User wants to create pages** → Plan component breakdown, then spawn developer subagent
 - **User wants to deploy** → `/deploy` skill
 - **Any implementation work** → Spawn developer subagent
 
@@ -77,11 +77,11 @@ For page implementation, the main session should:
 A single developer subagent handles the full scope in this order:
 
 1. **Shared layout**: Header, Footer, BaseLayout components
-2. **Content Collections**: Schema (`src/content.config.ts`) + sample data
+2. **Content Collections**: Schema (`src/content/config.ts`) + sample data
 3. **Page data files**: `src/data/<page>.md` with YAML frontmatter for user-editable content
 4. **All pages**: Implement each page with its section components
 5. **Build verification**: Run `npm run build` to confirm
 
 ### Sample Components
 
-`docs/sample_component/` contains reusable implementation patterns for common Astro components. When delegating to the developer subagent, mention relevant sample files if they exist.
+`docs/sample_component/` contains reusable implementation patterns for common Astro components. The developer subagent references these directly — the main session does not need to read them.

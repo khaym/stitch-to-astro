@@ -140,6 +140,8 @@ const { Content } = await render(item);
 
 User-editable content (text, labels, URLs) for each page should be defined in Markdown files with YAML frontmatter under `src/data/`. This keeps the format consistent with Content Collections and makes it easy for users to find and edit their content.
 
+> **Note:** The `src/data/` directory is not created by the scaffold skill. Create it in this step.
+
 #### 4-1. Create a data file for each page
 
 ```
