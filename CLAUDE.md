@@ -45,7 +45,7 @@ The `developer` subagent (`.claude/agents/developer.md`) is a custom implementat
 
 - **Skills**: `design-guideline`, `develop-guideline`, `css-procedure`, `page-procedure` — all preloaded via `skills` field
 - **Role**: Implements components, pages, layouts, and CSS. Knows both the rules (guidelines) and the steps (procedures)
-- **Parallel**: Multiple instances can run simultaneously for independent components
+- **Invocation**: One agent handles the full implementation scope (shared resources through all pages) to minimize token overhead from repeated context loading
 - **Context**: Reads `progress.md`, `docs/stitch/reference.md`, `src/styles/global.css` for project context
 
 ### Delegation Rules
@@ -55,7 +55,7 @@ The `developer` subagent (`.claude/agents/developer.md`) is a custom implementat
 - **User wants to generate project skeleton** → `/scaffold` skill
 - **User wants to fetch Stitch data** → `/stitch-cache` skill
 - **User wants to generate design tokens** → Spawn developer subagent (css-procedure procedure is preloaded)
-- **User wants to create pages** → Plan component breakdown, then spawn developer subagent(s) (page-procedure procedure is preloaded)
+- **User wants to create pages** → Plan component breakdown, then spawn developer subagent (page-procedure procedure is preloaded)
 - **User wants to deploy** → `/deploy` skill
 - **Any implementation work** → Spawn developer subagent
 
@@ -67,17 +67,20 @@ When spawning a developer subagent, include:
 2. **Context**: Key decisions or constraints from `progress.md` that affect the task
 3. **Scope**: Which files to create or modify
 
-For page implementation with multiple components, the main session should:
+For page implementation, the main session should:
 1. Plan the component breakdown based on `docs/stitch/reference.md` section structure
-2. Spawn developer subagent(s) — independent components can be built in parallel
+2. Spawn a single developer subagent to implement everything (shared resources → Content Collections → all pages)
 3. Review results and verify `npm run build`
 
-### Parallel Execution Rules
+### Implementation Order
 
-When spawning multiple developer subagents in parallel:
+A single developer subagent handles the full scope in this order:
 
-1. **Prepare shared resources first**: Shared layout components (Header, Footer, BaseLayout) and Content Collection schema (`src/content.config.ts`) + sample data must be created by a single agent before parallel page agents start
-2. **Build verification**: Parallel agents should skip `npm run build`. The main session runs a single build after all agents complete
+1. **Shared layout**: Header, Footer, BaseLayout components
+2. **Content Collections**: Schema (`src/content.config.ts`) + sample data
+3. **Page data files**: `src/data/<page>.md` with YAML frontmatter for user-editable content
+4. **All pages**: Implement each page with its section components
+5. **Build verification**: Run `npm run build` to confirm
 
 ### Sample Components
 
