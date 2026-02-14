@@ -27,8 +27,8 @@ All results are recorded in `progress.md` notes for use by subsequent skills.
 
 First, check if the Stitch MCP server is already configured:
 
-1. **Check existing config**: Run `claude mcp list` and look for `stitch` with scope `user`
-   - If it appears → MCP is configured. Skip to **1-2**.
+1. **Check existing config**: Look for `stitch` in `~/.claude.json` under `mcpServers`
+   - If it exists → MCP is configured. Skip to **1-2**.
 2. **Get API Key** (if not already obtained):
    - Go to [Stitch Settings](https://stitch.withgoogle.com/settings)
    - Scroll to the **API Keys** section
@@ -37,25 +37,24 @@ First, check if the Stitch MCP server is already configured:
    - Reference: https://stitch.withgoogle.com/docs/mcp/setup
 3. **Configure MCP Server**:
 
-Configure the Stitch MCP server at the **user level** (`-s user`) to avoid leaking the API key into the repository.
+> **Security:** Do NOT ask the user to paste their API key into the chat. API keys must never be passed through the AI session. The user must run the configuration command themselves in a separate terminal.
 
-```bash
-claude mcp add stitch --transport http https://stitch.googleapis.com/mcp --header "X-Goog-Api-Key: <YOUR_STITCH_API_KEY>" -s user
-```
+Display the following message to the user (do NOT execute these commands yourself):
 
-After adding the MCP server, **restart the Claude Code session** for the change to take effect:
+<!-- MESSAGE TO DISPLAY TO USER (not for AI execution) -->
+> **Please run the following command in a separate terminal** (replace `<YOUR_STITCH_API_KEY>` with the key you just created):
+>
+>     claude mcp add stitch --transport http https://stitch.googleapis.com/mcp --header "X-Goog-Api-Key: <YOUR_STITCH_API_KEY>" -s user
+>
+> Then restart this Claude Code session:
+> 1. Type `/exit` to end the current session
+> 2. Run `claude -c` to resume
+>
+> The `-s user` flag stores the config in `~/.claude.json` (not in the project), so your API key will not be committed to the repository.
+<!-- END MESSAGE -->
 
-1. Type `/exit` to end the current session
-2. Run `claude -c` to resume the previous session
-
-Then verify the MCP server is loaded:
-```bash
-claude mcp list
-```
-
-Confirm `stitch` appears with scope `user`.
-
-> **Safety:** The `-s user` flag stores configuration in `~/.claude.json`, not in the project directory. This is safe from accidental git commits.
+4. **Wait** for the user to confirm the setup and restart are complete.
+5. **Verify**: Check `~/.claude.json` for `stitch` in `mcpServers`, then call a Stitch MCP tool (e.g., `list_projects`) to confirm it works.
 
 ### 1-2. Cloudflare Credentials (Optional)
 

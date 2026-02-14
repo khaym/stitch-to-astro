@@ -136,7 +136,66 @@ const { Content } = await render(item);
 
 ---
 
-### Step 4: Section Component Implementation
+### Step 4: Page Data Files (`src/data/<page>.md`)
+
+User-editable content (text, labels, URLs) for each page should be defined in Markdown files with YAML frontmatter under `src/data/`. This keeps the format consistent with Content Collections and makes it easy for users to find and edit their content.
+
+#### 4-1. Create a data file for each page
+
+```
+src/data/
+├── index.md      # Works (top) page content
+├── about.md      # About Me page content
+└── skills.md     # Skills page content
+```
+
+#### 4-2. Define editable content as YAML frontmatter
+
+```markdown
+---
+# ==============================
+# Works Page Content
+# Edit this file to customize your page.
+# ==============================
+
+hero:
+  headingPrefix: "Hi, I'm a"
+  highlightedText: "Web Developer."
+  description: "I build scalable, user-centric applications..."
+  badgeText: "Available for new projects"
+
+cta:
+  heading: "Ready to build something together?"
+  description: "I'm currently open to freelance opportunities..."
+  buttons:
+    - label: "Get in Touch"
+      href: "mailto:contact@example.com"
+      variant: "primary"
+    - label: "Download CV"
+      href: "#"
+      variant: "secondary"
+---
+```
+
+- Put only user-editable text in the YAML (strings, labels, URLs, arrays of text)
+- Keep non-editable data (SVG icon paths, etc.) as TypeScript constants in the `.astro` page file
+
+#### 4-3. Import data in the page
+
+Use `import.meta.glob()` to load the frontmatter:
+
+```astro
+---
+const content = Object.values(
+  import.meta.glob("../data/index.md", { eager: true })
+)[0] as { frontmatter: Record<string, unknown> };
+const { hero, cta } = content.frontmatter;
+---
+```
+
+---
+
+### Step 5: Section Component Implementation
 
 Create each section (hero, moments, etc.) as an independent component in `src/components/`.
 Follow develop-guideline for component structure and CSS rules.
@@ -173,7 +232,7 @@ Checklist for modal dialog implementation:
 
 ---
 
-### Step 5: Build Verification
+### Step 6: Build Verification
 
 ```bash
 npm run build
@@ -191,7 +250,7 @@ Content Collections schema validation errors surface at build time with clear me
 
 ---
 
-### Step 6: Dev Server Verification
+### Step 7: Dev Server Verification
 
 ```bash
 npm run dev

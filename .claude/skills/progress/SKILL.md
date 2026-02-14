@@ -54,8 +54,27 @@ If the file does not exist, create it from the template below on first invocatio
 | 4. Design Tokens | `src/styles/global.css` contains design tokens derived from Stitch data |
 | 5. Layout & Components | Base layout and shared components are implemented |
 | 6. Page Implementation | All pages from Stitch screens are implemented |
-| 7. Review & Polish | User has confirmed the site looks correct |
+| 7. Review & Polish | Favicon generated, user has confirmed the site looks correct |
 | 8. Deploy | Site is deployed or user has opted out |
+
+## Step 7: Review & Polish Details
+
+When reaching Step 7, perform the following tasks interactively with the user:
+
+### Favicon Generation
+
+1. Ask the user what they want for the favicon (e.g., first letter of site name, a simple icon, or a custom image they already have)
+2. Read the accent color from `src/styles/global.css` (`--color-accent`) and site name from `progress.md`
+3. Generate `public/favicon.svg` based on the user's choice — for example, a rounded square with the accent color and the first letter of the site name
+4. Verify `<link rel="icon">` in `BaseLayout.astro` points to the favicon
+5. Show the user and confirm
+
+### Visual Review
+
+- Ask the user to check each page in the browser
+- Address any feedback (layout, colors, spacing, text)
+
+---
 
 ## Notes Management
 
