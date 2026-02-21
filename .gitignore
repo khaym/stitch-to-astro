@@ -29,3 +29,9 @@ dev/
 
 # dev-only Claude Code instructions (skills are tracked)
 .claude/CLAUDE.md
+
+# claude-code-plugins marketplace (separate git repo)
+claude-code-plugins/
+
+# task-tracker data
+.tasks/
